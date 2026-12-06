@@ -304,6 +304,34 @@
     return "any version";
   }
 
+  // When a version misses a range, work out which way: below the lowest it allows,
+  // or at/past the top. Each set has a lower end (>= or >) and an upper end (< or
+  // <=); the version misses the whole range only if it misses every set, so a
+  // single clear reason is given only when it is below all of them or above all of
+  // them. A version that falls in a gap between two OR'd ranges gets no one reason.
+  function missReason(version, sets) {
+    var belowAll = true, aboveAll = true, haveLower = false, haveUpper = false, lo = null, hi = null;
+    sets.forEach(function (cmps) {
+      var lower = null, upper = null;
+      cmps.forEach(function (c) {
+        if (c.op === ">=" || c.op === ">") lower = c;
+        else if (c.op === "<" || c.op === "<=") upper = c;
+        else if (c.op === "=") { lower = { op: ">=", v: c.v }; upper = { op: "<=", v: c.v }; }
+      });
+      if (lower) { haveLower = true; if (compare(version, lower.v) >= 0) belowAll = false; if (!lo) lo = lower; }
+      else belowAll = false;
+      if (upper) {
+        haveUpper = true;
+        var past = upper.op === "<" ? compare(version, upper.v) >= 0 : compare(version, upper.v) > 0;
+        if (!past) aboveAll = false;
+        if (!hi) hi = upper;
+      } else aboveAll = false;
+    });
+    if (haveLower && belowAll) return "below " + fmt(lo.v) + ", the lowest this range allows";
+    if (haveUpper && aboveAll) return "at or past " + fmt(hi.v) + ", the top of this range";
+    return null;
+  }
+
   function describe(rangeStr) {
     var range = parseRange(rangeStr);
     if (!range) return null;
@@ -341,6 +369,10 @@
       var pass = range.sets.some(function (set) { return satisfiesSet(version, set, includePre); });
       var passWithPre = range.sets.some(function (set) { return satisfiesSet(version, set, true); });
       result.satisfies = pass;
+      // Say which way a release version misses, so a "no" is not just a dead end.
+      if (!pass && !(passWithPre && version.prerelease.length)) {
+        result.miss = missReason(version, range.sets);
+      }
       // The prerelease trap: it would fit if prereleases were allowed, but by
       // default a prerelease is held back.
       if (!pass && passWithPre && version.prerelease.length) {
