@@ -76,7 +76,9 @@
         '<section class="panel card verdict ' + (yes ? "v-yes" : "v-no") + '">' +
         '<div class="v-line"><span class="v-mark">' + (yes ? "✓" : "✕") + "</span>" +
         "<span class=\"v-text\"><code>" + esc(a.version) + "</code> " +
-        (yes ? "fits " : "does not fit ") + "<code>" + esc(a.describe.raw) + "</code></span></div>" +
+        (yes ? "fits " : "does not fit ") + "<code>" + esc(a.describe.raw) + "</code>" +
+        (!yes && a.miss ? '<span class="v-why"> — it is ' + esc(a.miss) + ".</span>" : "") +
+        "</span></div>" +
         "</section>";
       ctx = yes ? "yes" : (isPre ? "pre" : "no");
       mood = yes ? "happy" : "worried";
