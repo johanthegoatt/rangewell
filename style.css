@@ -1,0 +1,125 @@
+:root {
+  --bg: #f1f6f4;
+  --panel: #ffffff;
+  --ink: #15241f;
+  --soft: #567067;
+  --line: #d9e8e2;
+  --accent: #2f6f5f;
+  --ok: #0b7a4b;
+  --warn: #b26a00;
+  --bad: #b4283a;
+  --chip-bg: #e6f1ec;
+  --code-bg: #eaf2ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101715;
+    --panel: #18211e;
+    --ink: #e7f1ec;
+    --soft: #9bb2a9;
+    --line: #27332e;
+    --accent: #5fc3a9;
+    --ok: #74d6a1;
+    --warn: #f0b259;
+    --bad: #f2899a;
+    --chip-bg: #1f2b27;
+    --code-bg: #1d2723;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  padding-bottom: 5rem;
+}
+code, pre, .line { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.top { max-width: 920px; margin: 0 auto; padding: 2.4rem 1.2rem 0.6rem; }
+.top h1 { margin: 0 0 0.3rem; font-size: 2rem; letter-spacing: -0.5px; color: var(--accent); }
+.lede { margin: 0; color: var(--soft); max-width: 64ch; }
+.lede code, .foot code, .cheat code, .cheat-note code, .check code { background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 5px; font-size: 0.9em; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 1rem 1.2rem; display: grid; gap: 1rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+.panel h2 { margin: 0 0 0.7rem; font-size: 1.05rem; }
+
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .inputs { grid-template-columns: 1fr; } }
+.boxlabel { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.line {
+  width: 100%;
+  border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem;
+  background: var(--bg); color: var(--ink); font-size: 1rem;
+}
+.line:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-top: 0.9rem; }
+.btn {
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  border-radius: 9px; padding: 0.45rem 0.9rem; font: inherit; font-size: 0.92rem; cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+.check { display: block; margin-top: 0.9rem; color: var(--soft); font-size: 0.9rem; }
+.check input { vertical-align: middle; margin-right: 0.35rem; accent-color: var(--accent); }
+
+.results { max-width: 920px; margin: 0 auto; padding: 0 1.2rem; display: grid; gap: 1rem; }
+.card { padding: 1rem 1.2rem; }
+.idle { color: var(--soft); margin: 0.3rem 0; }
+
+.verdict { border-width: 1px; }
+.verdict.v-yes { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.verdict.v-no { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.v-line { display: flex; align-items: center; gap: 0.7rem; }
+.v-mark { font-size: 1.5rem; font-weight: 800; line-height: 1; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; flex: none; }
+.v-yes .v-mark { color: #fff; background: var(--ok); }
+.v-no .v-mark { color: #fff; background: var(--bad); }
+.v-text { font-size: 1.05rem; }
+.v-text code { background: var(--code-bg); padding: 0.05em 0.4em; border-radius: 6px; font-size: 0.92em; }
+
+.summary { margin: 0 0 0.9rem; font-size: 1.02rem; }
+.set { margin: 0.4rem 0; }
+.set-text { margin: 0 0 0.4rem; color: var(--soft); font-size: 0.9rem; }
+.set-or { margin: 0.5rem 0; color: var(--soft); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.pill { display: inline-flex; align-items: baseline; gap: 0.35rem; background: var(--chip-bg); border-radius: 8px; padding: 0.25rem 0.6rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; }
+.pill-op { font-weight: 700; color: var(--accent); }
+.pill-and { color: var(--soft); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.w { border-radius: 9px; padding: 0.55rem 0.7rem; font-size: 0.9rem; border: 1px solid var(--line); }
+.wtag { font-weight: 700; margin-right: 0.5rem; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.w-bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.w-bad .wtag { color: var(--bad); }
+.w-warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.w-warn .wtag { color: var(--warn); }
+.w-info .wtag { color: var(--soft); }
+
+.cheat-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.cheat-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cheat-table td:first-child { font-weight: 600; white-space: nowrap; }
+.cheat-note { color: var(--soft); font-size: 0.88rem; margin: 0.8rem 0 0; }
+.cheat-note a { color: var(--accent); }
+
+.foot { max-width: 920px; margin: 1.4rem auto 0; padding: 0 1.2rem; color: var(--soft); font-size: 0.86rem; }
+
+/* Caret the mascot */
+.caret-dock { position: fixed; right: 1rem; bottom: 1rem; display: flex; align-items: flex-end; gap: 0.5rem; z-index: 20; }
+.caret-dock.tucked { display: none; }
+.caret { border: 1px solid var(--line); background: var(--panel); border-radius: 50%; padding: 0.2rem; cursor: pointer; box-shadow: 0 6px 20px rgba(20,60,50,0.18); line-height: 0; }
+.caret:hover { transform: translateY(-2px); }
+.caret:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caret .mouth, .caret .eye, .caret .chev { transition: transform 0.25s ease, d 0.2s ease; transform-box: fill-box; transform-origin: center; }
+.caret[data-mood="happy"] .mouth { d: path("M26 50 q6 5 12 0"); }
+.caret[data-mood="worried"] .mouth { d: path("M27 53 q5 -3 10 0"); }
+.caret[data-mood="puzzled"] .mouth { d: path("M28 52 h8"); }
+.caret[data-mood="happy"] .chev { transform: translateY(-1px); }
+.caret[data-mood="worried"] .eye { transform: translateY(-1px); }
+.caret-bubble { max-width: 15rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.5rem 0.7rem; font-size: 0.84rem; box-shadow: 0 6px 20px rgba(20,60,50,0.14); }
+.caret-bubble:empty { display: none; }
+.caret-bubble.pop { animation: pop 0.18s ease; }
+@keyframes pop { from { transform: scale(0.96); opacity: 0.5; } to { transform: scale(1); opacity: 1; } }
+.caret-hide { align-self: flex-start; border: 1px solid var(--line); background: var(--panel); color: var(--soft); border-radius: 50%; width: 1.4rem; height: 1.4rem; cursor: pointer; font-size: 0.9rem; line-height: 1; padding: 0; }
