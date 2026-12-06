@@ -27,6 +27,9 @@ and shows you the real bounds:
 - **Does it fit?** A plain yes or no for the version against the range.
 - **What the range means.** The shorthand spelled out as a floor and a ceiling,
   so you can see exactly what it lets through.
+- **Which way a no goes.** When a version doesn't fit, Rangewell says whether it
+  is below the lowest the range allows or at or past the top, so the answer points
+  somewhere instead of just stopping at "no".
 - **The notes that save you.** A range left wide open (`*`) that can pull the
   next breaking major, a version pinned to exactly one release, the stricter way
   a caret behaves on `0.x`, and the prerelease rule below.
