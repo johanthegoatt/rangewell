@@ -1,0 +1,8 @@
+{
+  "name": "rangewell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Put in a version and a range like ^1.2.3 and Rangewell says whether the version fits and reads the range back in plain words: the same check a package manager runs, prerelease rule included. Runs in the browser. With Caret.",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
