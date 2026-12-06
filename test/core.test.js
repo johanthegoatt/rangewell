@@ -144,3 +144,21 @@ test("describe reads a range back in words", () => {
   assert.strictEqual(R.describe(">=1.2.0 <2.0.0").summary, "From 1.2.0 up to, but not including, 2.0.0.");
   assert.strictEqual(R.describe("*").summary, "Any version at all.");
 });
+
+test("analyze says which way a version misses", () => {
+  var below = R.analyze("1.1.0", "^1.2.0");
+  assert.strictEqual(below.satisfies, false);
+  assert.match(below.miss, /below 1\.2\.0/);
+  var above = R.analyze("2.0.0", "^1.2.0");
+  assert.strictEqual(above.satisfies, false);
+  assert.match(above.miss, /at or past 2\.0\.0/);
+  var fits = R.analyze("1.5.0", "^1.2.0");
+  assert.ok(!fits.miss);
+});
+
+test("a version in the gap between two OR'd ranges gets no single reason", () => {
+  // 2.5.0 is above ^1 and below ^3, so neither 'below all' nor 'above all' holds.
+  var mid = R.analyze("2.5.0", "^1.0.0 || ^3.0.0");
+  assert.strictEqual(mid.satisfies, false);
+  assert.strictEqual(mid.miss || null, null);
+});
